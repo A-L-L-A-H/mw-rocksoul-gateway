@@ -1,0 +1,52 @@
+version: "2"
+# golangci-lint configuration for MoonWitness Go projects
+# Place at repo root as .golangci.yml
+
+run:
+  timeout: 5m
+  issues-exit-code: 1
+  tests: false
+
+linters:
+  enable:
+    - govet
+    - staticcheck
+    - errcheck
+    - gosec
+    - bodyclose
+    - noctx
+    - rowserrcheck
+    - sqlclosecheck
+    - copyloopvar
+    - intrange
+    - nilnil
+    - errorlint
+  disable-all: false
+
+linters-settings:
+  govet:
+    check-shadowing: true
+  staticcheck:
+    checks: ["all", "-ST1000", "-ST1003"]
+  errcheck:
+    check-type-assertions: true
+    check-blank: true
+  gosec:
+    excludes:
+      - G104 # Errors unhandled (acceptable for some patterns)
+      - G204 # Subprocess launch (audit individually)
+      - G304 # File path tainted (audit individually)
+      - G307 # File path tainted (audit individually)
+
+issues:
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - gosec
+        - errcheck
+    - path: vendor/
+      linters:
+        - all
+
+format:
+  use-golangci-fmt: true
