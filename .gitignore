@@ -16,3 +16,6 @@ data/
 !.env.example
 coverage.out
 coverage.html
+.plan/
+test-results/
+*.log
